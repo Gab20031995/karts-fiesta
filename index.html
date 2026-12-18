@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karts Fiesta · Pantalla</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+<link rel="stylesheet" href="css/host.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud"></div>
+<canvas id="minimap" width="220" height="220" class="hidden"></canvas>
+<div id="timer" class="hidden">0:00.0</div>
+<div id="bigtext"></div>
+
+<section id="lobby" class="screen">
+  <div class="panel">
+    <h1 class="logo">KARTS <span>FIESTA</span></h1>
+    <p class="tag">Carreras de karts en la pantalla grande. Tu teléfono es el volante.</p>
+    <div class="lobby-grid">
+      <div class="join">
+        <div id="qr" class="qr"><div class="spinner"></div></div>
+        <div class="join-text">
+          <div class="step">1. Escanea el código con tu teléfono</div>
+          <div class="step small">o entra a <b id="joinurl">…</b></div>
+          <div class="step">Sala: <b id="code" class="code">····</b></div>
+          <div id="netstatus" class="netstatus">Conectando con el servidor…</div>
+        </div>
+      </div>
+      <div class="side">
+        <div id="slots" class="slots"></div>
+        <div class="options">
+          <label>Pista <button id="opt-track" class="opt"></button></label>
+          <label>Vueltas <button id="opt-laps" class="opt"></button></label>
+          <label>Rellenar con bots <button id="opt-bots" class="opt"></button></label>
+        </div>
+        <button id="start" class="go" disabled>Empezar carrera</button>
+        <div class="hint">El jugador 1 también puede iniciar desde su teléfono.</div>
+        <details class="kbd">
+          <summary>¿Sin teléfono? Jugar con teclado</summary>
+          <p>Flechas + <b>Espacio</b> (objeto) · WASD + <b>Q</b> (objeto)</p>
+          <button id="add-kbd" class="small-btn">Agregar jugador de teclado</button>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="screen hidden">
+  <div class="panel">
+    <h2>🏁 Resultados</h2>
+    <ol id="podium" class="podium"></ol>
+    <div class="row">
+      <button id="again" class="go">Revancha</button>
+      <button id="tolobby" class="small-btn">Volver a la sala</button>
+    </div>
+  </div>
+</section>
+
+<button id="fs" class="fs" title="Pantalla completa">⛶</button>
+
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script type="module" src="js/host.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#12142a">
+<title>Karts Fiesta · Control</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎️</text></svg>">
+<link rel="stylesheet" href="css/control.css">
+</head>
+<body>
+<section id="join" class="screen">
+  <h1 class="logo">KARTS <span>FIESTA</span></h1>
+  <p>Tu teléfono es el volante</p>
+  <label>Tu nombre<input id="name" maxlength="12" autocomplete="off" placeholder="Piloto"></label>
+  <label>Código de sala<input id="room" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD"></label>
+  <button id="joinbtn" class="big">Unirme</button>
+  <div id="joinstatus" class="status"></div>
+</section>
+
+<section id="wait" class="screen hidden">
+  <div id="me" class="me"></div>
+  <div id="plist" class="plist"></div>
+  <div id="leaderbox" class="hidden">
+    <div class="trackpick"><button id="tprev">◀</button><span id="tname">…</span><button id="tnext">▶</button></div>
+    <button id="startbtn" class="big">¡Iniciar carrera!</button>
+  </div>
+  <div id="waitmsg" class="status">Esperando a que el jugador 1 inicie la carrera…</div>
+  <div class="status small">Gira el teléfono en horizontal para manejar.</div>
+</section>
+
+<section id="pad" class="hidden">
+  <div class="topbar">
+    <span id="hudpos" class="pos">–</span>
+    <span id="hudlap">Vuelta –</span>
+    <span id="hudmsg"></span>
+    <button id="settingsbtn" class="gear">⚙</button>
+  </div>
+  <div class="controls">
+    <div class="left">
+      <div class="steer" id="steerbtns">
+        <div class="btn dir" data-k="left">◀</div>
+        <div class="btn dir" data-k="right">▶</div>
+      </div>
+      <div class="tiltbox hidden" id="tiltbox"><div class="wheel" id="wheel">🛞</div><div>Inclina el teléfono para girar</div></div>
+    </div>
+    <div class="mid">
+      <div class="btn item" data-k="item" id="itembtn"><span id="itemicon"></span><small>OBJETO</small></div>
+    </div>
+    <div class="right">
+      <div class="btn brake" data-k="brake">FRENO</div>
+      <div class="btn gas" data-k="gas" id="gasbtn">ACELERAR</div>
+    </div>
+  </div>
+  <div id="settings" class="settings hidden">
+    <h3>Ajustes</h3>
+    <label><input type="checkbox" id="opt-tilt"> Girar inclinando el teléfono</label>
+    <label><input type="checkbox" id="opt-invert"> Invertir giro con inclinación</label>
+    <label><input type="checkbox" id="opt-auto"> Acelerar automáticamente</label>
+    <label><input type="checkbox" id="opt-vib" checked> Vibración</label>
+    <button id="closesettings" class="big">Listo</button>
+  </div>
+  <div id="rotate" class="rotate">↻ Gira el teléfono en horizontal</div>
+</section>
+
+<section id="res" class="screen hidden">
+  <h2 id="resplace">🏁</h2>
+  <ol id="reslist" class="reslist"></ol>
+  <div id="resleader" class="hidden">
+    <button id="againbtn" class="big">Revancha</button>
+    <button id="lobbybtn" class="ghost">Volver a la sala</button>
+  </div>
+  <div id="reswait" class="status">El jugador 1 decide la revancha…</div>
+</section>
+
+<div id="conn" class="conn hidden">Reconectando…</div>
+
+<script src="lib/peerjs.min.js"></script>
+<script type="module" src="js/controller.js"></script>
+</body>
+</html>
